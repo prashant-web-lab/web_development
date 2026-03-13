@@ -1,8 +1,8 @@
 <?php
     $localhost = "localhost";
-    $username = "Tourist_user";
+    $username = "root";
     $password = "oppo1prashant";
-    $db = "db";
+    $db = "Tourism_user_db";
 
     $conn = mysqli_connect($localhost , $username , $password , $db);
     if(!$conn){
