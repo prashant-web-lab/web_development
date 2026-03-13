@@ -17,7 +17,7 @@
                 <!-- Contact Form -->
                 <div class="contact-form">
                     <h2>Send Us a Message</h2>
-                    <form action="contact.php" method="POST">
+                    <form action="contact.php" method="POST" id="contactForm">
                         <label for="name">Your Name</label>
                         <input type="text" id="name" name="username" placeholder="Enter your name" required>
                         
@@ -30,7 +30,8 @@
                         <label for="message">Your Message</label>
                         <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
                         
-                        <button type="submit" class="submit">Submit</button>
+                        <button type="submit" class="submit-button" name="submit">Submit</button>
+                        <p id="contactMsg" style="margin-top: 10px; "></p>
                     </form>
                 </div>
                 <div class="contact_table">
@@ -155,5 +156,6 @@
           <p>© 2024 Travel Website. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
         </div>
       </footer>
+      <script src="contact.js"></script>
 </body>
 </html>
