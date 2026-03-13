@@ -16,13 +16,19 @@ if(isset($_POST['submit'])){
     $phone_number = $_POST['p_number']; // Make sure HTML input name is p_number
     $message = $_POST['message'];
 
-    $sql = "INSERT INTO contact_messages(username, email, phone_nunber, message) 
-            VALUES ('$username', '$email', '$phone_number', '$message')";
+    $check = "SELECT * FROM contact_messages WHERE email='$email'  LIMIT 1";
+    $result = mysqli_query($conn, $check);
 
-    if(mysqli_query($conn, $sql)){
-        echo "Message sent successfully!";
+    if(mysqli_num_rows($result) > 0){
+        echo "You have already submitted the form!";
     } else {
-        echo "Error: " . mysqli_error($conn);
+        $sql = "INSERT INTO contact_messages (username, email, phone_nunber, message) 
+                VALUES ('$username', '$email', '$phone_number', '$message')";
+        if(mysqli_query($conn, $sql)){
+            echo "Message sent successfully!";
+        } else {
+            echo "Error: " . mysqli_error($conn);
+        }
     }
     header("location: http://localhost/web_development/contact/contact.html");
 }

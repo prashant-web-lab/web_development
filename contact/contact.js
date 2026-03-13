@@ -1,5 +1,9 @@
-// Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Newsletter Form ---
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterEmail = document.getElementById('newsletterEmail');
+    const newsletterMsg = document.getElementById('newsletterMsg');
 
     // --- Contact Form ---
     const contactForm = document.getElementById('contactForm');
@@ -9,6 +13,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactMessage = document.getElementById('message');
     const contactMsg = document.getElementById('contactMsg');
 
+    // --- Helper: show message with auto-hide ---
+    function showMessage(element, message, color){
+        element.textContent = message;
+        element.style.color = color;
+
+        // Hide after 3 seconds
+        const timeout = setTimeout(() => {
+            element.textContent = "";
+        }, 3000);
+
+        // Return the timeout id so it can be cleared if needed
+        return timeout;
+    }
+
+    // --- Helper: validate email ---
+    function validateEmail(email){
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // --- Newsletter Form Submission ---
+    newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterEmail.value.trim();
+
+        if(!validateEmail(email)){
+            showMessage(newsletterMsg, "Please enter a valid email!", "red");
+            return;
+        }
+
+        showMessage(newsletterMsg, "Subscribed successfully!", "green");
+        newsletterForm.reset();
+    });
+
+    // --- Contact Form Submission ---
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
@@ -16,51 +55,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const email = contactEmail.value.trim();
         const phone = contactPhone.value.trim();
         const message = contactMessage.value.trim();
-        // Validation
+
         if(name === "" || email === "" || phone === "" || message === ""){
-            contactMsg.textContent = "All fields are required!";
-            contactMsg.style.color = "red";
+            showMessage(contactMsg, "All fields are required!", "red");
             return;
         }
 
         if(!validateEmail(email)){
-            contactMsg.textContent = "Please enter a valid email!";
-            contactMsg.style.color = "red";
+            showMessage(contactMsg, "Please enter a valid email!", "red");
             return;
         }
 
-        // Optional: phone number validation (basic)
         const phoneRegex = /^[0-9]{7,15}$/;
         if(!phoneRegex.test(phone)){
-            contactMsg.textContent = "Please enter a valid phone number!";
-            contactMsg.style.color = "red";
+            showMessage(contactMsg, "Please enter a valid phone number!", "red");
             return;
         }
 
-        // If all valid
-        contactMsg.textContent = "Message sent successfully!";
-        contactMsg.style.color = "green";
-
-        // Optional: reset form
+        showMessage(contactMsg, "Message sent successfully!", "green");
         contactForm.reset();
-
-        // --- Optional: AJAX submission ---
-        /*
-        fetch('submit_form.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: `username=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&p_number=${encodeURIComponent(phone)}&message=${encodeURIComponent(message)}`
-        })
-        .then(response => response.text())
-        .then(data => contactMsg.textContent = data)
-        .catch(err => contactMsg.textContent = "Error submitting form.");
-        */
     });
 
-    // --- Helper function: email validation ---
-    function validateEmail(email){
-        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return re.test(email);
-    }
+    // --- Clear message when user focuses any input or textarea ---
+    const allInputs = document.querySelectorAll('input, textarea');
+
+    allInputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            // Clear both newsletter and contact messages if any
+            newsletterMsg.textContent = "";
+            contactMsg.textContent = "";
+        });
+    });
 
 });
